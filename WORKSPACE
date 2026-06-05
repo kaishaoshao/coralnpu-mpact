@@ -3,6 +3,20 @@ workspace(name = "coralnpu_sim")
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive", "http_file")
 
+# Predeclare mpact-sim so the downstream mpact-riscv repo reuses this patched
+# definition instead of instantiating its own unpatched archive.
+http_archive(
+    name = "com_google_mpact-sim",
+    sha256 = "e4115bbe5c5039d442378da745fc7401c79f9e52df590191d872354c7a999c58",
+    strip_prefix = "mpact-sim-4a9e8505f3a02719b076fdee5a838217d770ad89",
+    url = "https://github.com/google/mpact-sim/archive/4a9e8505f3a02719b076fdee5a838217d770ad89.tar.gz",
+    patch_cmds = [
+        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/encoding_group.cc",
+        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/format.cc",
+        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/overlay.cc",
+    ],
+)
+
 # MPACT-RiscV repo
 http_archive(
     name = "com_google_mpact-riscv",
