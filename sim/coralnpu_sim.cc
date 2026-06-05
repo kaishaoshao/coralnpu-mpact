@@ -48,6 +48,9 @@ ABSL_FLAG(uint32_t, bin_memory_offset, 0,
           "Memory offset to load the binary file");
 ABSL_FLAG(std::optional<uint32_t>, entry_point, std::nullopt,
           "Optionally set the entry point of the program.");
+ABSL_FLAG(uint64_t, max_physical_address,
+          coralnpu::sim::kCoralnpuMaxMemoryAddress,
+          "Maximum physical address visible to the simulator.");
 
 // Static pointer to the top instance. Used by the control-C handler.
 static coralnpu::sim::CoralNPUTop* top = nullptr;
@@ -149,6 +152,8 @@ int main(int argc, char** argv) {
   std::string file_name = argv[1];
 
   coralnpu::sim::CoralNPUTop coralnpu_top("CoralNPU");
+  coralnpu_top.state()->set_max_physical_address(
+      absl::GetFlag(FLAGS_max_physical_address));
 
   // Set up control-c handling.
   top = &coralnpu_top;
