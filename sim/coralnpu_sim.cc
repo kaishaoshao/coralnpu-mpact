@@ -19,7 +19,6 @@
 #include <fstream>
 #include <ios>
 #include <iostream>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -35,6 +34,7 @@
 #include "absl/strings/string_view.h"
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
+#include "absl/types/optional.h"
 #include "riscv/debug_command_shell.h"
 #include "riscv/riscv_register_aliases.h"
 #include "mpact/sim/util/program_loader/elf_program_loader.h"
@@ -46,7 +46,7 @@ ABSL_FLAG(bool, interactive, false, "Interactive mode");
 
 ABSL_FLAG(uint32_t, bin_memory_offset, 0,
           "Memory offset to load the binary file");
-ABSL_FLAG(std::optional<uint32_t>, entry_point, std::nullopt,
+ABSL_FLAG(absl::optional<uint32_t>, entry_point, absl::nullopt,
           "Optionally set the entry point of the program.");
 ABSL_FLAG(uint64_t, max_physical_address,
           coralnpu::sim::kCoralnpuMaxMemoryAddress,

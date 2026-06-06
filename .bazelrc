@@ -1,6 +1,8 @@
 # Build configurations for the project
 build --action_env=BAZEL_CXXOPTS="-std=c++20"
 build --action_env=CC="clang"
+build --cxxopt=-D_LIBCPP_DISABLE_AVAILABILITY
+build --host_cxxopt=-D_LIBCPP_DISABLE_AVAILABILITY
 # Disable warnings we don't care about or that generally have a low signal/noise
 # ratio.
 build --copt=-Wno-unused-function

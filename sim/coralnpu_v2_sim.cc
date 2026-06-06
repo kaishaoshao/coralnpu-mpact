@@ -17,7 +17,6 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -34,6 +33,7 @@
 #include "absl/strings/string_view.h"
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
+#include "absl/types/optional.h"
 #include "mpact/sim/generic/type_helpers.h"
 
 using ::coralnpu::sim::CoralNPUSimulator;
@@ -44,7 +44,7 @@ using ::mpact::sim::generic::operator*;  // NOLINT: clang-tidy false positive.
 ABSL_FLAG(bool, i, false, "Interactive mode");
 ABSL_FLAG(bool, interactive, false, "Interactive mode");
 
-ABSL_FLAG(std::optional<uint32_t>, entry_point, std::nullopt,
+ABSL_FLAG(absl::optional<uint32_t>, entry_point, absl::nullopt,
           "Optionally set the entry point of the program.");
 
 ABSL_FLAG(uint32_t, initial_misa_value, 0x40201120,
@@ -142,7 +142,11 @@ int main(int argc, char** argv) {
   sigaction(SIGINT, &sa, nullptr);
 
   bool interactive = absl::GetFlag(FLAGS_i) || absl::GetFlag(FLAGS_interactive);
-  std::optional<uint32_t> entry_point = absl::GetFlag(FLAGS_entry_point);
+  std::optional<uint32_t> entry_point;
+  if (auto flag_entry_point = absl::GetFlag(FLAGS_entry_point);
+      flag_entry_point.has_value()) {
+    entry_point = *flag_entry_point;
+  }
 
   absl::Status load_status = simulator.LoadProgram(file_name, entry_point);
   if (!load_status.ok()) {

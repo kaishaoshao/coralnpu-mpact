@@ -11,10 +11,10 @@ http_archive(
     strip_prefix = "mpact-sim-4a9e8505f3a02719b076fdee5a838217d770ad89",
     url = "https://github.com/google/mpact-sim/archive/4a9e8505f3a02719b076fdee5a838217d770ad89.tar.gz",
     patch_cmds = [
-        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/encoding_group.cc",
-        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/format.cc",
-        "sed -i 's/std::max(shift, 3)/std::max(shift, 3u)/g' mpact/sim/decoder/overlay.cc",
-    ],
+        "perl -pi -e 's/std::max\\(shift, 3\\)/std::max(shift, static_cast<int>(3))/g' mpact/sim/decoder/encoding_group.cc",
+        "perl -pi -e 's/std::max\\(shift, 3\\)/std::max(shift, static_cast<int>(3))/g' mpact/sim/decoder/format.cc",
+        "perl -pi -e 's/std::max\\(shift, 3\\)/std::max(shift, static_cast<int>(3));/g' mpact/sim/decoder/overlay.cc",
+]
 )
 
 # MPACT-RiscV repo
